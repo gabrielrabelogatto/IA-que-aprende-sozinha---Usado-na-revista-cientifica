@@ -1,6 +1,8 @@
 @echo off
 title Gerador de .EXE - NeuroRunner
-echo [1/3] Instalando dependencias e PyInstaller...
+echo [1/3] Limpando builds anteriores e instalando dependencias...
+rmdir /s /q build dist 2>nul
+del /q NeuroRunner.spec 2>nul
 python -m pip install -q -r requirements.txt pyinstaller
 echo.
 echo [2/3] Empacotando tudo em 1 unico arquivo .exe...

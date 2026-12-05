@@ -39,7 +39,8 @@ def lerp_color(c1, c2, t: float) -> str:
 
 
 class BrainViewerApp:
-    def __init__(self, host: str = "127.0.0.1", port: int = 50571):
+    def __init__(self, host: str = "127.0.0.1", port: int = 50571, stop_event: Optional[threading.Event] = None):
+        self.stop_event = stop_event
         self.host = host
         self.port = port
         self.latest_state: Optional[Dict] = None
@@ -177,7 +178,8 @@ class BrainViewerApp:
                         pass
 
     def _schedule_render(self) -> None:
-        if not self._running:
+        if not self._running or (self.stop_event is not None and self.stop_event.is_set()):
+            self._on_close()
             return
         self._render()
         self.root.after(40, self._schedule_render)  # ~25 FPS suaves
